@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Гараж 77 — автосервис · Ремонт без компромиссов</title>
+  <meta name="description" content="Гараж 77 — автосервис полного цикла: диагностика, двигатель, ходовая, тормоза, кузовной ремонт и покраска. Фиксированная смета и гарантия до 2 лет." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="is-loading">
+
+<!-- ═════════ SVG SPRITE: общие детали автомобиля ═════════ -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-paint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4e55"/><stop offset=".38" stop-color="#1c1e22"/><stop offset=".7" stop-color="#0d0e10"/><stop offset="1" stop-color="#040405"/>
+    </linearGradient>
+    <linearGradient id="g-paint-orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb066"/><stop offset=".3" stop-color="#ff6a00"/><stop offset=".72" stop-color="#9c3200"/><stop offset="1" stop-color="#2a0d00"/>
+    </linearGradient>
+    <linearGradient id="g-paint-dull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a6a55"/><stop offset=".4" stop-color="#6b4a36"/><stop offset="1" stop-color="#2a201a"/>
+    </linearGradient>
+    <linearGradient id="g-paint-yellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff2a0"/><stop offset=".35" stop-color="#ffd400"/><stop offset=".75" stop-color="#8a6a00"/><stop offset="1" stop-color="#1e1600"/>
+    </linearGradient>
+    <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3a44"/><stop offset=".5" stop-color="#0b1116"/><stop offset="1" stop-color="#030506"/>
+    </linearGradient>
+    <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8eaee"/><stop offset=".5" stop-color="#7d828a"/><stop offset="1" stop-color="#3b3e44"/>
+    </linearGradient>
+    <radialGradient id="g-disc">
+      <stop offset=".3" stop-color="#3a3d42"/><stop offset=".75" stop-color="#9ca1a8"/><stop offset="1" stop-color="#55595f"/>
+    </radialGradient>
+    <linearGradient id="g-rimlight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd400" stop-opacity="0"/><stop offset=".35" stop-color="#ffd400" stop-opacity=".9"/><stop offset=".75" stop-color="#ff6a00" stop-opacity=".9"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g-sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g-beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff6c8" stop-opacity=".55"/><stop offset=".4" stop-color="#ffd400" stop-opacity=".12"/><stop offset="1" stop-color="#ffd400" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="g-glow">
+      <stop offset="0" stop-color="#fff8d0" stop-opacity=".95"/><stop offset=".25" stop-color="#ffd400" stop-opacity=".45"/><stop offset="1" stop-color="#ffd400" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-glow-red">
+      <stop offset="0" stop-color="#ff5a2a" stop-opacity=".9"/><stop offset="1" stop-color="#ff2a00" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-shadow">
+      <stop offset="0" stop-color="#000" stop-opacity=".95"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-dent" cx=".45" cy=".4">
+      <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".6" stop-color="#000" stop-opacity=".2"/><stop offset=".85" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g-gauge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd400"/><stop offset=".7" stop-color="#ff9a00"/><stop offset="1" stop-color="#ff3b00"/>
+    </linearGradient>
+    <linearGradient id="g-fade-down" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="m-reflect" maskUnits="userSpaceOnUse" x="0" y="440" width="1400" height="300">
+      <rect x="0" y="440" width="1400" height="300" fill="url(#g-fade-down)"/>
+    </mask>
+
+    <!-- Кузов (смотрит вправо). Колёса: задний центр 300/368, передний 928/368, r=74 -->
+    <path id="car-body-path" d="M70 372 L66 318 Q64 282 96 268 L210 246 C300 228 360 190 430 150 C500 118 620 110 700 120 C770 130 820 170 880 212 C960 226 1060 240 1110 262 C1140 276 1150 300 1146 330 L1140 372 L1022 372 A94 94 0 0 0 834 372 L394 372 A94 94 0 0 0 206 372 Z"/>
+    <clipPath id="clip-body"><use href="#car-body-path"/></clipPath>
+
+    <g id="car-body">
+      <path d="M70 372 L66 318 Q64 282 96 268 L210 246 C300 228 360 190 430 150 C500 118 620 110 700 120 C770 130 820 170 880 212 C960 226 1060 240 1110 262 C1140 276 1150 300 1146 330 L1140 372 L1022 372 A94 94 0 0 0 834 372 L394 372 A94 94 0 0 0 206 372 Z"
+            style="fill:var(--paint, url(#g-paint)); stroke:var(--edge, rgba(255,255,255,.14)); stroke-width:var(--edge-w, 1.5)"/>
+      <g style="stroke:var(--detail, rgba(255,255,255,.12)); fill:none; stroke-width:1.5">
+        <path d="M100 300 C380 284 820 276 1130 300"/>
+        <path d="M548 234 C552 290 560 330 566 366"/>
+        <path d="M846 214 C860 262 862 320 840 366"/>
+        <path d="M900 222 C980 236 1060 248 1104 266"/>
+      </g>
+      <path d="M420 302 L520 294 L512 332 L436 338 Z" style="fill:var(--intake, #050506); stroke:var(--detail, rgba(255,255,255,.12))"/>
+      <rect x="600" y="262" width="44" height="7" rx="3" style="fill:var(--detail, rgba(255,255,255,.18))"/>
+      <path d="M394 372 L834 372 L826 384 L402 384 Z" style="fill:var(--trim, #0c0c0d); stroke:var(--detail, transparent)"/>
+      <path d="M1036 372 L1144 372 L1154 382 L1032 385 Z" style="fill:var(--trim, #0c0c0d); stroke:var(--detail, transparent)"/>
+      <path d="M1040 383 L1152 381" style="stroke:var(--accent, #ffd400); stroke-width:2"/>
+      <path d="M72 372 L206 372 L200 388 L86 388 Z" style="fill:var(--trim, #0c0c0d); stroke:var(--detail, transparent)"/>
+      <path d="M92 266 L156 250 L164 258 L100 276 Z" style="fill:var(--trim, #0c0c0d); stroke:var(--detail, rgba(255,255,255,.12))"/>
+      <path d="M820 212 L860 200 L872 214 L834 224 Z" style="fill:var(--trim, #111214); stroke:var(--detail, rgba(255,255,255,.12))"/>
+    </g>
+
+    <g id="car-glass">
+      <path d="M336 230 C400 196 450 156 510 138 C600 122 690 124 742 142 C788 160 818 186 846 212 L336 236 Z"
+            style="fill:var(--glass, url(#g-glass)); stroke:var(--edge, rgba(255,255,255,.14)); stroke-width:1.5"/>
+      <path d="M612 126 L628 232" style="stroke:var(--pillar, #050506); stroke-width:10"/>
+      <path d="M420 190 C470 160 520 142 580 136" style="stroke:rgba(255,255,255,.18); stroke-width:2; fill:none"/>
+    </g>
+
+    <g id="car-headlight">
+      <path d="M1058 258 L1126 278 L1120 292 L1068 276 Z" style="fill:var(--lamp, #fff6c8); stroke:var(--edge, rgba(255,255,255,.3))"/>
+      <path d="M1062 272 L1118 288" style="stroke:var(--accent, #ffd400); stroke-width:2.5"/>
+    </g>
+    <g id="car-taillight">
+      <path d="M68 292 L112 280 L114 290 L70 304 Z" style="fill:var(--tail, #ff2a00); stroke:var(--edge, rgba(255,255,255,.2))"/>
+    </g>
+
+    <g id="wheel">
+      <circle r="64" fill="none" style="stroke:var(--tire, #0b0b0c)" stroke-width="20"/>
+      <circle r="73" fill="none" style="stroke:var(--tire-edge, #26282c)" stroke-width="2"/>
+      <circle r="55" fill="none" style="stroke:var(--tire-edge, #26282c)" stroke-width="1.5"/>
+      <circle r="52" fill="none" style="stroke:var(--rim, url(#g-rim))" stroke-width="4"/>
+      <g style="fill:var(--rim, url(#g-rim))">
+        <path d="M-5 -50 L5 -50 L8 -12 L-8 -12 Z"/>
+        <path d="M-5 -50 L5 -50 L8 -12 L-8 -12 Z" transform="rotate(72)"/>
+        <path d="M-5 -50 L5 -50 L8 -12 L-8 -12 Z" transform="rotate(144)"/>
+        <path d="M-5 -50 L5 -50 L8 -12 L-8 -12 Z" transform="rotate(216)"/>
+        <path d="M-5 -50 L5 -50 L8 -12 L-8 -12 Z" transform="rotate(288)"/>
+      </g>
+      <circle r="13" style="fill:var(--hub, #17181b); stroke:var(--rim, url(#g-rim))" stroke-width="2"/>
+      <circle r="4" style="fill:var(--accent, #ffd400)"/>
+    </g>
+
+    <g id="disc">
+      <circle r="46" style="fill:var(--discf, url(#g-disc)); stroke:var(--edge, rgba(255,255,255,.25))"/>
+      <circle r="20" style="fill:var(--hub, #2b2d31); stroke:var(--edge, rgba(255,255,255,.2))"/>
+      <g style="fill:var(--hub, #222)">
+        <circle cx="0" cy="-32" r="2.2"/><circle cx="22.6" cy="-22.6" r="2.2"/><circle cx="32" cy="0" r="2.2"/><circle cx="22.6" cy="22.6" r="2.2"/>
+        <circle cx="0" cy="32" r="2.2"/><circle cx="-22.6" cy="22.6" r="2.2"/><circle cx="-32" cy="0" r="2.2"/><circle cx="-22.6" cy="-22.6" r="2.2"/>
+      </g>
+      <path d="M15 -48 A50 50 0 0 1 48 -15 L36 -11 A38 38 0 0 0 11 -36 Z" style="fill:var(--caliper, #ff6a00); stroke:var(--edge, transparent)"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ═════════ ПРЕЛОАДЕР ═════════ -->
+<div id="preloader" aria-hidden="true">
+  <div class="pl-half pl-top">
+    <div class="pl-grid"></div>
+    <div class="pl-gauge">
+      <svg viewBox="-170 -170 340 300" class="pl-svg">
+        <circle r="152" fill="none" stroke="rgba(255,255,255,.06)"/>
+        <circle r="160" fill="none" stroke="rgba(255,255,255,.04)" stroke-dasharray="2 6"/>
+        <path d="M -112.58 65 A 130 130 0 1 1 112.58 65" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/>
+        <path class="pl-arc" d="M -112.58 65 A 130 130 0 1 1 112.58 65" fill="none" stroke="url(#g-gauge)" stroke-width="10" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+        <g class="pl-ticks"></g>
+        <g class="pl-needle">
+          <path d="M-5 10 L0 -124 L5 10 Z" fill="#ffd400"/>
+          <circle r="13" fill="#0a0a0a" stroke="#ffd400" stroke-width="2"/>
+          <circle r="4" fill="#ff6a00"/>
+        </g>
+      </svg>
+      <div class="pl-readout"><span class="pl-num">000</span><small>KM/H</small></div>
+      <div class="pl-caption"><span>ГАРАЖ 77</span><span class="pl-dot"></span><span>ПРОГРЕВ СИСТЕМ</span></div>
+    </div>
+  </div>
+  <div class="pl-half pl-bot"></div>
+  <div class="pl-slash"></div>
+</div>
+
+<!-- ═════════ КУРСОР ═════════ -->
+<div id="cursor" aria-hidden="true">
+  <svg class="cur-gear" viewBox="-24 -24 48 48">
+    <circle r="15" fill="none" stroke="#ffd400" stroke-width="5" stroke-dasharray="3.93 3.93"/>
+    <circle r="11" fill="none" stroke="#ffd400" stroke-width="1.5"/>
+    <path d="M0 -7 V-3 M0 3 V7 M-7 0 H-3 M3 0 H7" stroke="#ffd400" stroke-width="1.5"/>
+    <circle r="1.4" fill="#ff6a00"/>
+  </svg>
+  <svg class="cur-arrow" viewBox="0 0 32 32">
+    <path d="M4 3 L26 14 L16 17 L12 28 Z" fill="#ffd400" stroke="#0a0a0a" stroke-width="1.5" stroke-linejoin="round"/>
+  </svg>
+</div>
+
+<!-- ═════════ ШАПКА ═════════ -->
+<header id="hdr">
+  <div class="hdr-in">
+    <a href="#hero" class="logo" aria-label="Гараж 77 — наверх">
+      <span>ГАРАЖ</span><span class="logo-num">77</span>
+    </a>
+    <nav class="hdr-nav" aria-label="Основное меню">
+      <a href="#razbor">Разбор</a>
+      <a href="#services">Услуги</a>
+      <a href="#calc">Цены</a>
+      <a href="#steps">Этапы</a>
+      <a href="#works">Работы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="hdr-phone" data-cfg-href="phone" href="#"><span class="hdr-phone-dot"></span><span data-cfg="phone"></span></a>
+  </div>
+</header>
+
+<main>
+<!-- ═════════ HERO ═════════ -->
+<section id="hero" aria-label="Гараж 77">
+  <div class="hero-bg">
+    <div class="bp-grid"></div>
+    <div class="speedlines"></div>
+    <div class="hero-spot"></div>
+  </div>
+
+
+  <h1 class="hero-title" aria-label="Ремонт без компромиссов">
+    <span class="ht-line">РЕМОНТ</span>
+    <span class="ht-line ht-outline">БЕЗ</span>
+    <span class="ht-line ht-neon">КОМПРОМИССОВ</span>
+  </h1>
+
+  <div class="hero-car-wrap">
+    <div class="hero-car-intro">
+      <svg class="hero-car" viewBox="0 80 1200 400" role="img" aria-label="Спорткар в темноте">
+        <ellipse cx="610" cy="444" rx="600" ry="26" fill="url(#g-shadow)"/>
+        <g mask="url(#m-reflect)" opacity=".5">
+          <g transform="translate(0 884) scale(1 -1)"><use href="#car-body"/></g>
+        </g>
+        <polygon class="hero-beam" points="1122,270 1760,150 1760,440 1122,292" fill="url(#g-beam)"/>
+        <use href="#car-body"/>
+        <use href="#car-glass"/>
+        <path d="M96 268 L210 246 C300 228 360 190 430 150 C500 118 620 110 700 120 C770 130 820 170 880 212 C960 226 1060 240 1110 262" fill="none" stroke="url(#g-rimlight)" stroke-width="2.2"/>
+        <g clip-path="url(#clip-body)"><rect class="hero-sweep" x="-260" y="80" width="200" height="400" fill="url(#g-sweep)"/></g>
+        <use href="#car-taillight"/>
+        <circle class="tail-glow" cx="88" cy="292" r="46" fill="url(#g-glow-red)"/>
+        <use href="#car-headlight"/>
+        <circle class="head-glow" cx="1110" cy="282" r="70" fill="url(#g-glow)"/>
+        <g transform="translate(300 368)"><use href="#disc"/><g class="whl"><use href="#wheel"/></g></g>
+        <g transform="translate(928 368)"><use href="#disc"/><g class="whl"><use href="#wheel"/></g></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-ui">
+    <div class="hero-meta hero-meta--tl">
+      <span class="tag">[ 01 ]</span> АВТОСЕРВИС ПОЛНОГО ЦИКЛА · <span data-cfg="city"></span>
+    </div>
+    <div class="hero-meta hero-meta--tr" aria-hidden="true">
+      <span>N 55°45′ E 37°37′</span><span>REV. 2026</span>
+    </div>
+    <div class="hero-bottom">
+      <p class="hero-lead" data-hero-fade>Двигатель, ходовая, кузов и электрика — одной командой. Фиксированная смета до начала работ и гарантия до 2 лет.</p>
+      <div class="hero-cta" data-hero-fade>
+        <a href="#calc" class="btn btn-neon"><span>Рассчитать ремонт</span><i aria-hidden="true">→</i></a>
+        <a href="#" data-cfg-href="phone" class="btn btn-ghost"><span>Позвонить</span></a>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
+    <div class="dim dim--hero" aria-hidden="true"><span>L 4 520 MM</span></div>
+  </div>
+</section>
+
+<!-- ═════════ РАЗБОР ═════════ -->
+<section id="razbor" class="sec">
+  <div class="explode-pin">
+    <div class="sec-head sec-head--abs">
+      <div class="sec-label"><span>[ 02 ]</span> РАЗБОР</div>
+      <h2 class="h2 glitch">РАЗБЕРЁМ<br>ДО ВИНТИКА</h2>
+      <p class="sec-sub">Каждый узел — отдельная специализация. Листайте, чтобы разобрать машину.</p>
+    </div>
+    <div class="explode-readout" aria-hidden="true">
+      <span>DISASSEMBLY</span><b class="ex-pct">000</b><span>%</span>
+    </div>
+
+    <svg class="explode-svg" viewBox="-140 -330 1600 1120" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Автомобиль в разобранном виде с подписями узлов">
+      <defs>
+        <pattern id="bp-pat" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0 H0 V40" fill="none" stroke="rgba(255,212,0,.06)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect x="-140" y="-330" width="1600" height="1120" fill="url(#bp-pat)"/>
+      <g class="ex-all" style="--paint:rgba(255,212,0,.035); --edge:#ffd400; --edge-w:1.6; --detail:rgba(255,212,0,.45); --intake:rgba(255,212,0,.06); --trim:rgba(255,212,0,.06); --accent:#ff6a00; --glass:rgba(255,212,0,.08); --pillar:rgba(255,212,0,.35); --lamp:rgba(255,246,200,.35); --tail:rgba(255,42,0,.5); --tire:rgba(255,212,0,.08); --tire-edge:#ffd400; --rim:#ffd400; --hub:rgba(10,10,10,.9); --discf:rgba(255,212,0,.08); --caliper:#ff6a00">
+
+        <g class="ex-part" data-x="0" data-y="300" data-internal data-num="7" data-label="ВЫХЛОП" data-sub="глушители · катализаторы · гофры" data-dx="-200" data-dy="50" data-dir="-1">
+          <path d="M70 392 H830" stroke="#ffd400" stroke-width="2" fill="none"/>
+          <path d="M70 402 H830" stroke="#ffd400" stroke-width="2" fill="none"/>
+          <rect x="150" y="380" width="130" height="34" rx="17" fill="rgba(255,212,0,.08)" stroke="#ffd400" stroke-width="1.6"/>
+          <rect x="630" y="384" width="80" height="26" rx="10" fill="rgba(255,106,0,.12)" stroke="#ff6a00" stroke-width="1.6"/>
+          <ellipse cx="66" cy="397" rx="6" ry="12" fill="none" stroke="#ff6a00" stroke-width="2"/>
+        </g>
+
+        <g class="ex-part" data-x="-170" data-y="-250" data-internal data-num="5" data-label="ЭЛЕКТРИКА" data-sub="проводка · ЭБУ · аккумулятор" data-dx="120" data-dy="-110" data-dir="1">
+          <rect x="150" y="262" width="92" height="54" rx="4" fill="rgba(255,212,0,.06)" stroke="#ffd400" stroke-width="1.6"/>
+          <rect x="164" y="252" width="16" height="10" fill="#ffd400"/><rect x="212" y="252" width="16" height="10" fill="#ff6a00"/>
+          <path d="M200 272 L188 292 H200 L194 308 L212 284 H200 L206 272 Z" fill="#ffd400"/>
+          <path d="M150 280 H242" stroke="rgba(255,212,0,.4)"/>
+        </g>
+
+        <g class="ex-part" data-x="-40" data-y="-220" data-internal data-num="3" data-label="ПОДВЕСКА" data-sub="амортизаторы · рычаги · сайлентблоки" data-dx="-40" data-dy="-160" data-dir="-1">
+          <rect x="904" y="212" width="48" height="10" rx="3" fill="rgba(255,212,0,.15)" stroke="#ffd400" stroke-width="1.5"/>
+          <rect x="920" y="226" width="16" height="96" rx="3" fill="rgba(255,212,0,.06)" stroke="#ffd400" stroke-width="1.5"/>
+          <path d="M908 232 L948 242 L908 252 L948 262 L908 272 L948 282 L908 292 L948 302 L908 312" fill="none" stroke="#ff6a00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <g class="ex-part" data-x="170" data-y="-260" data-internal data-num="1" data-label="ДВИГАТЕЛЬ" data-sub="капремонт · ГРМ · турбины" data-dx="0" data-dy="-120" data-dir="1">
+          <rect x="950" y="262" width="150" height="70" rx="6" fill="rgba(255,212,0,.06)" stroke="#ffd400" stroke-width="1.6"/>
+          <rect x="960" y="238" width="130" height="26" rx="4" fill="rgba(255,212,0,.1)" stroke="#ffd400" stroke-width="1.6"/>
+          <path d="M978 238 V222 M1008 238 V222 M1038 238 V222 M1068 238 V222" stroke="#ffd400" stroke-width="7" stroke-linecap="round"/>
+          <rect x="966" y="210" width="118" height="14" rx="7" fill="rgba(255,106,0,.18)" stroke="#ff6a00" stroke-width="1.5"/>
+          <circle cx="1114" cy="312" r="16" fill="none" stroke="#ffd400" stroke-width="3"/>
+          <circle cx="1114" cy="312" r="4" fill="#ff6a00"/>
+          <path d="M962 284 H1088 M962 300 H1088 M962 316 H1088" stroke="rgba(255,212,0,.35)"/>
+          <text x="1025" y="256" text-anchor="middle" font-size="14" fill="#ff6a00" font-family="Bebas Neue, Oswald, sans-serif" letter-spacing="2">V8 · 4.0</text>
+        </g>
+
+        <g class="ex-part ex-body" data-x="0" data-y="0" data-num="2" data-label="КУЗОВ" data-sub="рихтовка · покраска · полировка" data-ax="470" data-ay="316" data-dx="-260" data-dy="-150" data-dir="-1">
+          <use href="#car-body"/>
+          <use href="#car-taillight"/>
+        </g>
+
+        <g class="ex-part" data-x="0" data-y="-180"><use href="#car-glass"/></g>
+
+        <g class="ex-part" data-x="200" data-y="30" data-num="6" data-label="ОПТИКА" data-sub="полировка фар · линзы" data-dx="40" data-dy="90" data-dir="-1">
+          <use href="#car-headlight"/>
+        </g>
+
+        <g class="ex-part" data-x="-90" data-y="220"><g transform="translate(300 368)"><use href="#disc"/></g></g>
+        <g class="ex-part" data-x="70" data-y="230" data-num="4" data-label="ТОРМОЗА" data-sub="колодки · диски · суппорты" data-dx="-60" data-dy="110" data-dir="-1"><g transform="translate(928 368)"><use href="#disc"/></g></g>
+        <g class="ex-part" data-x="-210" data-y="150"><g transform="translate(300 368)"><use href="#wheel"/></g></g>
+        <g class="ex-part" data-x="200" data-y="150" data-num="8" data-label="ШИНОМОНТАЖ" data-sub="балансировка · развал" data-dx="110" data-dy="120" data-dir="1"><g transform="translate(928 368)"><use href="#wheel"/></g></g>
+
+        <g class="ex-dim">
+          <path d="M66 470 V450 M1146 470 V450 M66 460 H1146" stroke="rgba(255,212,0,.5)" fill="none"/>
+          <text x="606" y="490" text-anchor="middle" font-size="18" fill="rgba(255,212,0,.7)" font-family="Bebas Neue, Oswald, sans-serif" letter-spacing="4">L 4 520 MM</text>
+        </g>
+      </g>
+      <g class="ex-callouts"></g>
+    </svg>
+  </div>
+  <ol class="explode-list" aria-label="Узлы и услуги"></ol>
+</section>
+
+<!-- ═════════ МАРКИ ═════════ -->
+<section class="marquee" aria-label="Обслуживаем марки">
+  <div class="mq-row mq-row--a"><div class="mq-track"></div></div>
+  <div class="mq-row mq-row--b"><div class="mq-track"></div></div>
+</section>
+
+<!-- ═════════ УСЛУГИ ═════════ -->
+<section id="services" class="sec sec-pad">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label"><span>[ 03 ]</span> УСЛУГИ</div>
+      <h2 class="h2 glitch">ВСЁ, ЧТО ЕДЕТ</h2>
+      <p class="sec-sub">8 направлений, 8 подъёмников, один ответственный мастер на машину.</p>
+    </div>
+    <div class="svc-grid">
+      <a href="#calc" class="svc-card" data-svc="diag">
+        <span class="svc-num">01</span>
+        <svg class="svc-ico" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="24" rx="2"/><path d="M12 26 L18 20 L24 24 L30 16 L36 22"/><path d="M18 40 H30 M24 34 V40"/></svg>
+        <h3>Диагностика</h3><p>Компьютерная и инструментальная. Находим причину, а не симптом.</p>
+        <div class="svc-foot"><span>от 1 500 ₽</span><i>→</i></div>
+      </a>
+      <a href="#calc" class="svc-card" data-svc="engine">
+        <span class="svc-num">02</span>
+        <svg class="svc-ico" viewBox="0 0 48 48"><rect x="8" y="18" width="30" height="18" rx="2"/><path d="M12 18 V12 H34 V18 M38 24 H43 V30 H38 M8 26 H4"/><path d="M16 12 V8 M24 12 V8 M30 12 V8"/></svg>
+        <h3>Двигатель</h3><p>Капремонт, ГРМ, турбины, течи. Дефектовка с фото каждой детали.</p>
+        <div class="svc-foot"><span>от 18 000 ₽</span><i>→</i></div>
+      </a>
+      <a href="#calc" class="svc-card" data-svc="susp">
+        <span class="svc-num">03</span>
+        <svg class="svc-ico" viewBox="0 0 48 48"><path d="M18 6 H30 M24 6 V12"/><path d="M16 14 L32 18 L16 22 L32 26 L16 30 L32 34"/><rect x="21" y="12" width="6" height="28"/><path d="M14 42 H34"/></svg>
+        <h3>Ходовая</h3><p>Амортизаторы, рычаги, сайлентблоки. Проверка на стенде люфтов.</p>
+        <div class="svc-foot"><span>от 2 500 ₽</span><i>→</i></div>
+      </a>
+      <a href="#calc" class="svc-card" data-svc="brakes">
+        <span class="svc-num">04</span>
+        <svg class="svc-ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="6"/><path d="M30 8 A17 17 0 0 1 40 18 L35 20 A12 12 0 0 0 28 13 Z"/></svg>
+        <h3>Тормоза</h3><p>Колодки, диски, суппорты, прокачка. Тормозной путь — без сюрпризов.</p>
+        <div class="svc-foot"><span>от 1 800 ₽</span><i>→</i></div>
+      </a>
+      <a href="#calc" class="svc-card" data-svc="body">
+        <span class="svc-num">05</span>
+        <svg class="svc-ico" viewBox="0 0 48 48"><path d="M4 32 L6 24 L14 22 L20 14 H32 L38 22 L44 24 V32 Z"/><circle cx="13" cy="33" r="4"/><circle cx="35" cy="33" r="4"/><path d="M38 6 L42 10 L30 22 L26 22 L26 18 Z"/></svg>
+        <h3>Кузов и покраска</h3><p>Рихтовка, стапель, покраска в камере, полировка и керамика.</p>
+        <div class="svc-foot"><span>от 6 000 ₽</span><i>→</i></div>
+      </a>
+      <a href="#calc" class="svc-card" data-svc="elec">
+        <span class="svc-num">06</span>
+        <svg class="svc-ico" viewBox="0 0 48 48"><path d="M26 4 L10 28 H22 L20 44 L38 18 H26 Z"/></svg>
+        <h3>Автоэлектрика</h3><p>Проводка, ЭБУ, датчики, свет. Ищем «плавающие» ошибки.</p>
+        <div class="svc-foot"><span>от 1 500 ₽</span><i>→</i></div>
+      </a>
+      <a href="#calc" class="svc-card" data-svc="to">
+        <span class="svc-num">07</span>
+        <svg class="svc-ico" viewBox="0 0 48 48"><path d="M24 6 C30 16 34 21 34 28 A10 10 0 0 1 14 28 C14 21 18 16 24 6 Z"/><path d="M19 29 A5 5 0 0 0 24 34"/></svg>
+        <h3>ТО и масло</h3><p>Регламент по карте производителя без потери гарантии дилера.</p>
+        <div class="svc-foot"><span>от 2 500 ₽</span><i>→</i></div>
+      </a>
+      <a href="#calc" class="svc-card" data-svc="tires">
+        <span class="svc-num">08</span>
+        <svg class="svc-ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><path d="M24 6 V14 M24 34 V42 M6 24 H14 M34 24 H42"/></svg>
+        <h3>Шины и развал</h3><p>Шиномонтаж до R23, балансировка, 3D-развал-схождение.</p>
+        <div class="svc-foot"><span>от 2 000 ₽</span><i>→</i></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ КАЛЬКУЛЯТОР ═════════ -->
+<section id="calc" class="sec sec-pad">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label"><span>[ 04 ]</span> КАЛЬКУЛЯТОР</div>
+      <h2 class="h2 glitch">ЦЕНА БЕЗ ТУМАНА</h2>
+      <p class="sec-sub">Выберите марку и работы — получите ориентир. Точную смету фиксируем после диагностики.</p>
+    </div>
+
+    <div class="calc">
+      <div class="calc-left">
+        <div class="calc-step"><span>01</span> Марка</div>
+        <div class="brand-grid" role="radiogroup" aria-label="Марка автомобиля">
+          <div class="brand-ind" aria-hidden="true"></div>
+        </div>
+        <div class="calc-step"><span>02</span> Работы</div>
+        <div class="svc-toggles"></div>
+      </div>
+
+      <div class="calc-right">
+        <div class="board">
+          <div class="board-top"><span>ИТОГО · ОРИЕНТИР</span><span class="board-led"></span></div>
+          <div class="odo-row"><div class="odo" aria-hidden="true"></div><div class="board-rub" aria-hidden="true">₽</div></div>
+          <div class="sr-only" aria-live="polite" id="calc-total-sr"></div>
+          <div class="board-meta">
+            <div><span>Время работ</span><b class="calc-hours">0 ч</b></div>
+            <div><span>Гарантия</span><b class="calc-warranty">12 мес.</b></div>
+            <div><span>Работ выбрано</span><b class="calc-count">0</b></div>
+          </div>
+          <a class="btn btn-neon w-full calc-cta" href="#" target="_blank" rel="noopener"><span>Записаться с этим расчётом</span><i aria-hidden="true">→</i></a>
+          <p class="board-note">Цена — ориентир для типичного случая. Запчасти считаются отдельно, по факту.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ЭТАПЫ ═════════ -->
+<section id="steps" class="sec sec-pad">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label"><span>[ 05 ]</span> ЭТАПЫ</div>
+      <h2 class="h2 glitch">ЧЕТЫРЕ ПЕРЕДАЧИ</h2>
+    </div>
+    <div class="steps">
+      <div class="steps-track" aria-hidden="true"><div class="steps-fill"></div></div>
+      <div class="step"><div class="step-node"><span>01</span></div><h3>Заявка</h3><p>Звонок, WhatsApp или форма. Перезваниваем за 10 минут и ставим в график.</p></div>
+      <div class="step"><div class="step-node"><span>02</span></div><h3>Диагностика</h3><p>Компьютер + подъёмник. Показываем проблему вживую или присылаем видео.</p></div>
+      <div class="step"><div class="step-node"><span>03</span></div><h3>Согласование</h3><p>Смета фиксируется до начала работ. Никаких «а тут ещё всплыло» без вашего «да».</p></div>
+      <div class="step"><div class="step-node"><span>04</span></div><h3>Ремонт с гарантией</h3><p>Оригинал или проверенные аналоги. Гарантия до 24 месяцев, документы на руки.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ФОТО РАБОТ ═════════ -->
+<section id="works" class="sec sec-pad">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label"><span>[ 06 ]</span> РАБОТЫ</div>
+      <h2 class="h2 glitch">ДО / ПОСЛЕ</h2>
+      <p class="sec-sub">Тяните ползунок: локальный кузовной ремонт двери и крыла, покраска в цвет завода.</p>
+    </div>
+
+    <div class="cmp" style="--pos:50%">
+      <svg class="cmp-img cmp-after" viewBox="360 120 760 330" preserveAspectRatio="xMidYMid slice" role="img" aria-label="После ремонта: ровная глянцевая покраска">
+        <rect x="300" y="100" width="900" height="400" fill="#0b0b0c"/>
+        <g style="--paint:url(#g-paint-orange); --edge:rgba(255,220,170,.5)">
+          <use href="#car-body"/><use href="#car-glass"/><use href="#car-headlight"/>
+        </g>
+        <g clip-path="url(#clip-body)">
+          <path d="M380 150 L520 150 L340 460 L200 460 Z" fill="#fff" opacity=".14"/>
+          <path d="M560 150 L600 150 L420 460 L380 460 Z" fill="#fff" opacity=".1"/>
+          <path d="M80 296 C380 280 820 272 1150 296" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none"/>
+        </g>
+        <g transform="translate(928 368)"><use href="#disc"/><use href="#wheel"/></g>
+      </svg>
+      <div class="cmp-before-wrap">
+        <svg class="cmp-img" viewBox="360 120 760 330" preserveAspectRatio="xMidYMid slice" role="img" aria-label="До ремонта: вмятины, царапины, грунт">
+          <rect x="300" y="100" width="900" height="400" fill="#0b0b0c"/>
+          <g style="--paint:url(#g-paint-dull); --edge:rgba(255,255,255,.1)">
+            <use href="#car-body"/><use href="#car-glass"/><use href="#car-headlight"/>
+          </g>
+          <g clip-path="url(#clip-body)">
+            <ellipse cx="640" cy="300" rx="90" ry="44" fill="url(#g-dent)"/>
+            <ellipse cx="720" cy="330" rx="50" ry="26" fill="url(#g-dent)"/>
+            <ellipse cx="960" cy="270" rx="60" ry="22" fill="url(#g-dent)"/>
+            <path d="M860 240 C900 236 930 246 990 238 C1010 260 1000 300 960 312 C920 318 880 300 866 280 Z" fill="#7d7f83" opacity=".85"/>
+            <path d="M870 248 C910 244 940 254 980 248" stroke="#9a9ca0" stroke-width="2" fill="none"/>
+            <g stroke="#e6e2dc" stroke-opacity=".55" stroke-width="1.3" fill="none">
+              <path d="M580 270 L700 262"/><path d="M590 280 L720 276"/><path d="M600 290 L690 286"/><path d="M760 300 L840 290"/>
+              <path d="M600 340 L650 320"/><path d="M1000 300 L1080 290"/>
+            </g>
+            <g fill="#5a2a10" opacity=".9"><circle cx="560" cy="352" r="6"/><circle cx="575" cy="356" r="4"/><circle cx="820" cy="360" r="5"/><circle cx="548" cy="344" r="3"/></g>
+          </g>
+          <path d="M1072 266 L1100 284 M1080 262 L1094 290" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/>
+          <g transform="translate(928 368)" style="--rim:#6d6a66; --accent:#6d6a66; --caliper:#5c4a3e"><use href="#disc"/><use href="#wheel"/></g>
+        </svg>
+      </div>
+      <div class="cmp-handle" aria-hidden="true"><span>⟷</span></div>
+      <span class="cmp-tag cmp-tag--l">ДО</span><span class="cmp-tag cmp-tag--r">ПОСЛЕ</span>
+      <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Сравнение до и после ремонта" data-cursor="hover" />
+    </div>
+
+    <div class="gallery">
+      <figure class="g-item g-item--wide">
+        <div class="g-media"><svg viewBox="560 110 640 300" preserveAspectRatio="xMidYMid slice"><rect x="500" y="80" width="800" height="400" fill="#0d0d0e"/><g style="--paint:url(#g-paint-yellow)"><use href="#car-body"/><use href="#car-glass"/><use href="#car-headlight"/></g><circle cx="1110" cy="282" r="90" fill="url(#g-glow)"/><g transform="translate(928 368)"><use href="#disc"/><use href="#wheel"/></g></svg></div>
+        <figcaption><b>Porsche 911</b><span>Полная покраска · керамика</span></figcaption>
+      </figure>
+      <figure class="g-item">
+        <div class="g-media"><svg viewBox="-90 -90 180 180" preserveAspectRatio="xMidYMid slice"><rect x="-100" y="-100" width="200" height="200" fill="#0d0d0e"/><circle r="85" fill="url(#g-glow-red)" opacity=".35"/><use href="#disc"/><g opacity=".9"><use href="#wheel"/></g></svg></div>
+        <figcaption><b>BMW M5</b><span>Тормоза: диски + суппорты</span></figcaption>
+      </figure>
+      <figure class="g-item">
+        <div class="g-media"><svg viewBox="930 190 200 160" preserveAspectRatio="xMidYMid slice"><rect x="900" y="150" width="300" height="250" fill="#0d0d0e"/>
+          <rect x="950" y="262" width="150" height="70" rx="6" fill="#1b1d20" stroke="#ffd400" stroke-opacity=".5"/>
+          <rect x="960" y="238" width="130" height="26" rx="4" fill="#2a2d31"/>
+          <path d="M978 238 V222 M1008 238 V222 M1038 238 V222 M1068 238 V222" stroke="#8a8f98" stroke-width="7" stroke-linecap="round"/>
+          <rect x="966" y="210" width="118" height="14" rx="7" fill="#ff6a00"/>
+          <circle cx="1114" cy="312" r="16" fill="none" stroke="#8a8f98" stroke-width="3"/>
+          <text x="1025" y="256" text-anchor="middle" font-size="14" fill="#ffd400" font-family="Bebas Neue, Oswald, sans-serif" letter-spacing="2">V8 · 4.0</text></svg></div>
+        <figcaption><b>Mercedes-AMG</b><span>Двигатель: капремонт</span></figcaption>
+      </figure>
+      <figure class="g-item">
+        <div class="g-media"><svg viewBox="1010 230 150 90" preserveAspectRatio="xMidYMid slice"><rect x="980" y="200" width="220" height="150" fill="#0d0d0e"/><g style="--paint:url(#g-paint)"><use href="#car-body"/><use href="#car-headlight"/></g><circle cx="1100" cy="280" r="50" fill="url(#g-glow)"/></svg></div>
+        <figcaption><b>Lexus LX</b><span>Оптика: полировка фар</span></figcaption>
+      </figure>
+      <figure class="g-item">
+        <div class="g-media"><svg viewBox="860 190 140 150" preserveAspectRatio="xMidYMid slice"><rect x="840" y="170" width="200" height="200" fill="#0d0d0e"/>
+          <rect x="904" y="212" width="48" height="10" rx="3" fill="#3a3d42"/><rect x="920" y="226" width="16" height="96" rx="3" fill="#25272b" stroke="#8a8f98" stroke-opacity=".5"/>
+          <path d="M908 232 L948 242 L908 252 L948 262 L908 272 L948 282 L908 292 L948 302 L908 312" fill="none" stroke="#ffd400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <figcaption><b>Audi RS6</b><span>Ходовая: койловеры</span></figcaption>
+      </figure>
+      <figure class="g-item g-item--wide">
+        <div class="g-media"><svg viewBox="40 90 1130 360" preserveAspectRatio="xMidYMid slice"><rect x="0" y="60" width="1200" height="420" fill="#0d0d0e"/><ellipse cx="610" cy="444" rx="600" ry="22" fill="url(#g-shadow)"/><use href="#car-body"/><use href="#car-glass"/><path d="M96 268 L210 246 C300 228 360 190 430 150 C500 118 620 110 700 120 C770 130 820 170 880 212 C960 226 1060 240 1110 262" fill="none" stroke="url(#g-rimlight)" stroke-width="3"/><use href="#car-headlight"/><use href="#car-taillight"/><g transform="translate(300 368)"><use href="#disc"/><use href="#wheel"/></g><g transform="translate(928 368)"><use href="#disc"/><use href="#wheel"/></g></svg></div>
+        <figcaption><b>Nissan GT-R</b><span>Кузов: стапель + покраска</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ПРЕИМУЩЕСТВА ═════════ -->
+<section id="why" class="sec sec-pad">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label"><span>[ 07 ]</span> ПРЕИМУЩЕСТВА</div>
+      <h2 class="h2 glitch">ПОЧЕМУ МЫ</h2>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="12">0</b><span>лет на рынке</span></div>
+      <div class="stat"><b data-count="9400" data-suffix="+">0</b><span>машин отремонтировано</span></div>
+      <div class="stat"><b data-count="24">0</b><span>месяца гарантии</span></div>
+      <div class="stat"><b data-count="8">0</b><span>подъёмников</span></div>
+    </div>
+    <ul class="feats">
+      <li><span>/01</span><div><h3>Фиксированная смета</h3><p>Цена не растёт после того, как вы оставили ключи.</p></div></li>
+      <li><span>/02</span><div><h3>Видеоотчёт</h3><p>Снимаем каждый этап и старые детали — отдаём их вам.</p></div></li>
+      <li><span>/03</span><div><h3>Оригинал и проверенные аналоги</h3><p>Выбираете вы. Мы честно говорим разницу.</p></div></li>
+      <li><span>/04</span><div><h3>Дилерское оборудование</h3><p>Сканеры и стенды уровня официального сервиса.</p></div></li>
+      <li><span>/05</span><div><h3>Сохраняем гарантию дилера</h3><p>ТО по регламенту производителя с отметкой в книжке.</p></div></li>
+      <li><span>/06</span><div><h3>Эвакуатор за наш счёт</h3><p>Если машина не на ходу и ремонт делаем мы.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════════ КОНТАКТЫ ═════════ -->
+<section id="contacts" class="sec sec-pad">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label"><span>[ 08 ]</span> КОНТАКТЫ</div>
+      <h2 class="h2 glitch">ЗАЕЗЖАЙТЕ</h2>
+    </div>
+    <div class="contacts">
+      <div class="ct-info">
+        <dl>
+          <div><dt>Адрес</dt><dd><span data-cfg="city"></span>, <span data-cfg="address"></span></dd></div>
+          <div><dt>Телефон</dt><dd><a data-cfg-href="phone" href="#" data-cfg="phone"></a></dd></div>
+          <div><dt>Режим</dt><dd data-cfg="hours"></dd></div>
+        </dl>
+        <form class="ct-form" novalidate>
+          <p class="ct-form-title">Перезвоним за 10 минут</p>
+          <label><span>Имя</span><input name="name" autocomplete="name" required placeholder="Как к вам обращаться" /></label>
+          <label><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7 (___) ___-__-__" /></label>
+          <label><span>Машина и проблема</span><input name="car" placeholder="Например: Kia Rio, стук спереди" /></label>
+          <button class="btn btn-neon w-full" type="submit"><span>Отправить в WhatsApp</span><i aria-hidden="true">→</i></button>
+          <p class="ct-note">Нажимая кнопку, вы откроете WhatsApp с готовым сообщением.</p>
+        </form>
+      </div>
+      <div class="ct-map">
+        <div class="ct-map-ph"><span>КАРТА ЗАГРУЖАЕТСЯ</span></div>
+        <div class="map-corners" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="ftr-big" aria-hidden="true">ГАРАЖ 77</div>
+  <div class="wrap ftr-row">
+    <span>© <span class="ftr-year"></span> Гараж 77 · <span data-cfg="city"></span></span>
+    <span>Ремонт без компромиссов</span>
+  </div>
+</footer>
+
+<!-- ═════════ БЫСТРАЯ СВЯЗЬ (всегда на экране) ═════════ -->
+<div class="dock" aria-label="Быстрая связь">
+  <a class="dock-btn dock-call" data-cfg-href="phone" href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+    <span>Позвонить</span>
+  </a>
+  <a class="dock-btn dock-wa" data-cfg-href="wa" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.78.97-.29.18-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34a.45.45 0 0 0-.02-.43c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.42h-.48a.92.92 0 0 0-.66.31 2.78 2.78 0 0 0-.87 2.07 4.83 4.83 0 0 0 1 2.56 11 11 0 0 0 4.24 3.74c1.57.68 2.19.74 2.98.62a2.54 2.54 0 0 0 1.67-1.18 2.07 2.07 0 0 0 .14-1.18c-.06-.1-.23-.16-.48-.28z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
