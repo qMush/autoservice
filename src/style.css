@@ -628,3 +628,8 @@ body.is-loading .dock, body.is-loading #hdr { opacity: 0; }
   html:not(.force-motion) .speedlines { display: none; }
   html:not(.force-motion) .dock-call::before { display: none; }
 }
+
+/* Телефоны и планшеты: облегчённый режим */
+@media (hover: none), (max-width: 1023px) {
+  body::after { display: none; }
+}

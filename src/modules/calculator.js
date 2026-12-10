@@ -14,14 +14,14 @@ const BRANDS = [
 
 // Базовые цены работ (для класса KIA/HYUNDAI) и нормочасы
 const SERVICES = [
-  { id: 'diag', name: 'Компьютерная диагностика', p: 1500, h: 1, on: true },
-  { id: 'to', name: 'ТО: масло + фильтры', p: 3500, h: 1.5, on: true },
-  { id: 'brakes', name: 'Тормоза: колодки + диски', p: 4500, h: 2 },
-  { id: 'susp', name: 'Ходовая: амортизаторы', p: 7000, h: 3 },
-  { id: 'engine', name: 'Двигатель: ремонт / ГРМ', p: 18000, h: 8, w: 24 },
-  { id: 'body', name: 'Кузов: элемент под ключ', p: 14000, h: 16, w: 24 },
-  { id: 'elec', name: 'Автоэлектрика', p: 3000, h: 2 },
-  { id: 'tires', name: 'Шиномонтаж + развал', p: 3800, h: 1.5 },
+  { id: 'diag', name: 'Компьютерная диагностика', p: 7500, h: 1, on: true },
+  { id: 'to', name: 'ТО: масло + фильтры', p: 17000, h: 1.5, on: true },
+  { id: 'brakes', name: 'Тормоза: колодки + диски', p: 22000, h: 2 },
+  { id: 'susp', name: 'Ходовая: амортизаторы', p: 35000, h: 3 },
+  { id: 'engine', name: 'Двигатель: ремонт / ГРМ', p: 90000, h: 8, w: 24 },
+  { id: 'body', name: 'Кузов: элемент под ключ', p: 70000, h: 16, w: 24 },
+  { id: 'elec', name: 'Автоэлектрика', p: 15000, h: 2 },
+  { id: 'tires', name: 'Шиномонтаж + развал', p: 19000, h: 1.5 },
 ];
 
 const fmt = (n) => n.toLocaleString('ru-RU').replace(/ /g, ' ');
@@ -110,19 +110,19 @@ export function initCalculator({ reduced, whatsapp }) {
     const warranty = picked.reduce((w, s) => Math.max(w, s.w || 12), 12);
 
     SERVICES.forEach((s) => {
-      toggles.querySelector(`[data-price="${s.id}"]`).textContent = `от ${fmt(round100(s.p * brand.k))} ₽`;
+      toggles.querySelector(`[data-price="${s.id}"]`).textContent = `от ${fmt(round100(s.p * brand.k))} ₸`;
     });
     setOdometer(total);
     hoursEl.textContent = `${String(hours).replace('.', ',')} ч`;
     warrEl.textContent = `${warranty} мес.`;
     countEl.textContent = picked.length;
-    sr.textContent = `Ориентировочно от ${fmt(total)} рублей`;
+    sr.textContent = `Ориентировочно от ${fmt(total)} тенге`;
 
     const msg = [
       'Здравствуйте! Хочу записаться в «Гараж 77».',
       `Марка: ${brand.name}`,
       picked.length ? `Работы: ${picked.map((s) => s.name).join('; ')}` : '',
-      `Ориентир по калькулятору: от ${fmt(total)} ₽`,
+      `Ориентир по калькулятору: от ${fmt(total)} ₸`,
     ].filter(Boolean).join('\n');
     cta.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(msg)}`;
   };

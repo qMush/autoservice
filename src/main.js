@@ -36,9 +36,9 @@ if (forceMotion) document.documentElement.classList.add('force-motion');
 const reduced = !forceMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-// ── Плавный скролл (на тач-устройствах Lenis сам оставляет нативный) ──
+// ── Плавный скролл только для мыши/трекпада (на телефоне — родной, это быстрее) ──
 let lenis = null;
-if (!reduced) {
+if (!reduced && finePointer) {
   lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));

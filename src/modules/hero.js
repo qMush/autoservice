@@ -99,7 +99,8 @@ export function initHero({ reduced }) {
         .to(wrap, { opacity: 0, duration: 0.25 }, 0.78);
     });
     mm.add('(max-width: 767px)', () => {
-      gsap.to(wrap, { y: 60, scale: 1.12, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+      // на телефоне машину не масштабируем: SVG пришлось бы перерисовывать каждый кадр
+      gsap.to(wrap, { y: 60, force3D: true, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to(title, { y: -60, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     });
   }
